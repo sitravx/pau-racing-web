@@ -26,6 +26,8 @@ css/
 js/
   logo.js             → Sitedeki logo ("Hız İzi"; assets/logo ile aynı path'ler)
   components.js       → Ortak header + footer (menü buradan düzenlenir)
+  sponsors.js         → Sponsor listesi (ana sayfa bandı + sponsorluk sayfası buradan çizilir)
+  can-bus.js          → Araç sayfasındaki tıklanabilir CAN-Bus şeması
   main.js             → Menü, kaydırma animasyonları, sayaçlar
   contact.js          → İletişim formu
 
@@ -50,6 +52,7 @@ assets/logo/          → Bağımsız vektör logo dosyaları (yazılar path'e �
 | Menüye sayfa eklemek         | `js/components.js` → `NAV`     |
 | E-posta / sosyal medya       | `js/components.js` → `CONTACT` |
 | Logo renkleri / çizimi       | `js/logo.js`                   |
+| Sponsor eklemek / logo koymak | Logoyu `assets/img/sponsors/` içine koy, `js/sponsors.js` → `SPONSORS` |
 | Bir sayfanın görünümü        | `css/pages/<sayfa>.css`        |
 
 ### Yeni sayfa eklemek

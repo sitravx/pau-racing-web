@@ -99,6 +99,13 @@
   padding: 32px;
   position: relative;
 }
+.bus-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
 .bus-label {
   font-family: var(--font-display);
   font-weight: 800;
@@ -106,23 +113,51 @@
   letter-spacing: 0.1em;
   color: var(--accent);
 }
+.bus-hint { color: var(--gray-500); font-size: 0.85rem; }
+
+/* Bus hattı + uçtaki sonlandırma direnci */
+.bus-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
 .bus-line {
+  flex: 1;
   height: 4px;
   background: repeating-linear-gradient(90deg, var(--accent) 0 24px, transparent 24px 32px);
-  margin: 10px 0 0;
 }
+.terminator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+.terminator svg { width: 40px; height: 16px; }
+.term-badge.term-badge-left { right: auto; left: -6px; }
+.terminator polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+
 .nodes {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 16px;
 }
+
+/* Ünite butonları */
 .node {
   position: relative;
   margin-top: 28px;
   background: var(--black-2);
   border: 1px solid var(--black-3);
+  color: var(--white);
+  font: inherit;
   padding: 18px 16px;
   text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, color 0.2s;
 }
 .node::before {               /* Bus'a bağlantı çizgisi */
   content: "";
@@ -139,16 +174,99 @@
   font-size: 1.8rem;
   line-height: 1;
 }
-.node span { color: var(--gray-300); font-size: 0.85rem; }
-.node-accent { border-color: var(--accent); }
+.node span { color: var(--gray-300); font-size: 0.85rem; transition: color 0.2s; }
+.node:hover { border-color: var(--accent); transform: translateY(-3px); }
+.node:focus-visible,
+.safety:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.node[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--black);
+}
+.node[aria-pressed="true"] span { color: var(--black); }
+
+/* TLM üzerindeki sonlandırma etiketi */
+.term-badge {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  background: var(--navy);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* Detay paneli */
+.node-detail {
+  margin-top: 20px;
+  background: var(--black-2);
+  border-left: 4px solid var(--accent);
+  padding: 24px 28px;
+  display: grid;
+  gap: 14px;
+  animation: nd-in 0.25s ease;
+}
+.node-detail header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.nd-layer {
+  margin-left: auto;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+.nd-role { color: var(--gray-300); }
+.nd-note {
+  color: var(--accent);
+  font-size: 0.92rem;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+}
+.nd-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.nd-progress > div {
+  background: var(--black);
+  border: 1px solid var(--black-3);
+  padding: 14px 16px;
+}
+.nd-progress p { color: var(--gray-300); font-size: 0.92rem; margin-top: 4px; }
+.nd-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+@keyframes nd-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Güvenlik butonu */
 .safety {
-  margin-top: 24px;
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 20px;
   padding: 14px 18px;
+  background: transparent;
   border: 1px dashed var(--accent);
   color: var(--gray-300);
+  font: inherit;
   font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
 }
 .safety b { color: var(--white); }
+.safety:hover { background: rgba(6, 193, 233, 0.08); }
+.safety[aria-pressed="true"] { background: var(--accent); border-style: solid; color: var(--black); }
+.safety[aria-pressed="true"] b { color: var(--black); }
 
 /* Modül kartları */
 .module-grid {
@@ -198,4 +316,7 @@
   .render-gallery figure.big { grid-column: auto; }
   .nodes { grid-template-columns: repeat(2, 1fr); }
   .system-map { padding: 20px; }
+  .nd-progress { grid-template-columns: 1fr; }
+  .node-detail { padding: 20px; }
+  .nd-layer { margin-left: 0; width: 100%; }
 }

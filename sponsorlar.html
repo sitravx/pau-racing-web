@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sponsorluk | PAU Racing FSAE</title>
-  <meta name="description" content="PAU Racing FSAE sponsorluk avantajları, iş birliği modelleri ve sponsorluk paketleri." />
+  <meta name="description" content="PAU Racing FSAE sponsorları, sponsorluk avantajları, iş birliği modelleri ve sponsorluk paketleri." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,153 +13,183 @@
 
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/sponsor-marquee.css" />
   <link rel="stylesheet" href="css/pages/sponsors.css" />
 
   <script src="js/logo.js" defer></script>
   <script src="js/components.js" defer></script>
+  <script src="js/sponsors.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <div id="site-header"></div>
 
-  <section class="page-hero">
+  <!-- ============ GİRİŞ ============ -->
+  <section class="page-hero sp-hero">
     <div class="stripes" aria-hidden="true"></div>
-    <div class="container">
-      <p class="eyebrow">Sponsorluk</p>
-      <h1>Birlikte <span class="accent">yarışalım</span></h1>
-      <p>Firmanızın uzmanlık alanına ve vizyonuna en uygun şekilde yanımızda olabileceğiniz farklı iş birliği modellerimiz var.</p>
-      <div class="hero-actions">
-        <a href="iletisim.html?konu=sponsor" class="btn btn-primary">Sponsorluk Dosyası İste</a>
+    <div class="container sp-hero-grid">
+      <div>
+        <p class="eyebrow">Sponsorluk</p>
+        <h1>Bizi piste <span class="accent">taşıyanlar</span></h1>
+        <p>Formula Student Türkiye 2027 yolunda yazılımdan motor yönetimine kadar yanımızda olan markalar ve bu yolculuğa katılmak isteyenler için paketlerimiz.</p>
+        <div class="hero-actions">
+          <a href="#paketler" class="btn btn-primary">Sponsor Ol</a>
+          <a href="iletisim.html?konu=sponsor" class="btn btn-outline">Sponsorluk Dosyası İste</a>
+        </div>
       </div>
+      <div class="sp-stats">
+        <div class="sp-stat"><b data-sponsor-count>5</b><span>Aktif sponsor</span></div>
+        <div class="sp-stat"><b>4</b><span>Sponsorluk paketi</span></div>
+        <div class="sp-stat"><b>2027</b><span>FS Türkiye · Körfez Pisti</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KAYAN SPONSOR BANDI ============ -->
+  <div class="marquee marquee-light" id="sponsorMarquee" aria-label="Sponsorlarımız"></div>
+
+  <!-- ============ SPONSOR KARTLARI (js/sponsors.js) ============ -->
+  <section class="section section-gray">
+    <div class="container">
+      <div class="sp-head">
+        <div>
+          <p class="eyebrow">Destekçilerimiz</p>
+          <h2 class="section-title">Her biri aracın <span class="accent">bir parçası</span></h2>
+        </div>
+        <p class="section-lead">Sponsorlarımızın desteği doğrudan tasarım masasına ve araca yansıyor. Kartın üzerine gelin; hangi sistemde kullandığımızı görün.</p>
+      </div>
+      <div class="sponsor-cards" id="sponsorCards"></div>
     </div>
   </section>
 
   <!-- ============ AVANTAJLAR ============ -->
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">Neden PAU Racing?</p>
-      <h2 class="section-title">Sponsorluk <span class="accent">avantajları</span></h2>
-
-      <div class="benefit-grid">
-        <div class="benefit">
-          <span class="benefit-no">01</span>
-          <h3>Fiziksel Görünürlük</h3>
-          <p>Karbonfiber gövde ve kanatlarımızda, takım kıyafetlerimizde, üniversite etkinliklerindeki ve yarışma alanındaki stantlarımızda logo görünürlüğü.</p>
-        </div>
-        <div class="benefit">
-          <span class="benefit-no">02</span>
-          <h3>Yetenek Keşfi</h3>
-          <p>Yeni mühendis adaylarını keşfetme fırsatı ve ekip üyeleriyle iletişim önceliği.</p>
-        </div>
-        <div class="benefit">
-          <span class="benefit-no">03</span>
-          <h3>Dijital &amp; Basılı Temsil</h3>
-          <p>Ulusal ve uluslararası etkinliklerde, araç lansmanımızda ve sosyal medya hesaplarımızda marka görünürlüğü.</p>
-        </div>
-        <div class="benefit">
-          <span class="benefit-no">04</span>
-          <h3>Organik Reklam</h3>
-          <p>Klasik reklam yerine projemizin hedef kitlesine uygun marka entegrasyonu.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ İŞ BİRLİĞİ MODELLERİ ============ -->
   <section class="section section-dark">
-    <div class="container">
-      <p class="eyebrow">Nasıl Destek Olabilirsiniz?</p>
-      <h2 class="section-title">Sponsorluk <span class="accent">modelleri</span></h2>
-
-      <div class="model-grid">
-        <div class="model">
-          <h3>Finansal Destek</h3>
-          <p>Ar-Ge, üretim süreçleri, test operasyonları ve uluslararası yarış katılımlarımızın maddi olarak desteklenmesi.</p>
-        </div>
-        <div class="model">
-          <h3>Malzeme &amp; Ürün</h3>
-          <p>Şasi materyalleri, motor parçaları ve elektronik sistemler gibi kritik bileşenlerin tedarik edilmesi.</p>
-        </div>
-        <div class="model">
-          <h3>Üretim &amp; Hizmet</h3>
-          <p>Yazılım lisansları, CNC işleme, ileri kaynak uygulamaları, FEA analizleri ve hassas ölçüm testleri gibi mühendislik hizmetleri.</p>
-        </div>
-        <div class="model">
-          <h3>Medya &amp; İletişim</h3>
-          <p>Dijital medya yönetimi, basılı materyal ihtiyaçları ve ulusal/uluslararası tanıtım faaliyetlerinin desteklenmesi.</p>
-        </div>
+    <div class="container benefits-split">
+      <div class="benefits-intro">
+        <p class="eyebrow">Neden PAU Racing?</p>
+        <h2 class="section-title">Reklam değil, <span class="accent">ortaklık</span></h2>
+        <p>Klasik reklam yerine, markanızı geleceğin mühendislerinin projesine organik olarak entegre ediyoruz.</p>
       </div>
+      <ol class="benefit-list">
+        <li>
+          <span class="bl-no">01</span>
+          <div><h3>Fiziksel görünürlük</h3><p>Karbonfiber gövde ve kanatlarda, takım kıyafetlerinde, üniversite ve yarış alanındaki stantlarda logonuz.</p></div>
+        </li>
+        <li>
+          <span class="bl-no">02</span>
+          <div><h3>Yetenek keşfi</h3><p>Sahada deneyim kazanmış mühendis adaylarını tanıma fırsatı ve ekip üyeleriyle iletişim önceliği.</p></div>
+        </li>
+        <li>
+          <span class="bl-no">03</span>
+          <div><h3>Dijital &amp; basılı temsil</h3><p>Ulusal ve uluslararası etkinliklerde, araç lansmanında ve sosyal medya hesaplarımızda marka görünürlüğü.</p></div>
+        </li>
+        <li>
+          <span class="bl-no">04</span>
+          <div><h3>Organik marka entegrasyonu</h3><p>Projemizin hedef kitlesine uygun, gerçek kullanıma dayalı tanıtım.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ============ PAKETLER ============ -->
-  <section class="section section-gray">
+  <section class="section" id="paketler">
     <div class="container">
       <p class="eyebrow">Paketler</p>
-      <h2 class="section-title">Sponsorluk <span class="accent">paketleri</span></h2>
+      <h2 class="section-title">Görünürlüğünüzü <span class="accent">seçin</span></h2>
       <p class="section-lead">Her paketteki destekçilerimiz web sitemizde kendi başlıkları altında, aynı paketteki diğer destekçilerle eşit görünürlükte yer alır.</p>
 
-      <div class="package-grid">
-        <article class="package package-platin">
-          <header><span class="package-tier">Platin</span><span class="package-sub">En üst seviye</span></header>
+      <div class="podium">
+        <article class="tier tier-platin">
+          <header>
+            <span class="tier-rank">1</span>
+            <h3>Platin</h3>
+            <div class="tier-meter" aria-label="Görünürlük 4/4"><i></i><i></i><i></i><i></i></div>
+          </header>
           <ul class="check-list">
             <li>Araç üzerinde en göze çarpan konum ve boyutta logo</li>
             <li>Takım kıyafetlerinde (tişört, hoodie, yarış tulumu) en üst seviye görünürlük</li>
-            <li>Diğer paketlerdeki dijital, basılı ve fiziksel ayrıcalıkların markaya özel ve en geniş kapsamda sağlanması</li>
-            <li>Fuar ve bilim şenliği stantlarında görünür logo kullanımı</li>
+            <li>Tüm dijital, basılı ve fiziksel ayrıcalıklar; markaya özel ve en geniş kapsamda</li>
+            <li>Fuar ve bilim şenliği stantlarında logo</li>
           </ul>
         </article>
-        <article class="package package-altin">
-          <header><span class="package-tier">Altın</span></header>
+        <article class="tier tier-altin">
+          <header>
+            <span class="tier-rank">2</span>
+            <h3>Altın</h3>
+            <div class="tier-meter" aria-label="Görünürlük 3/4"><i></i><i></i><i></i><i class="off"></i></div>
+          </header>
           <ul class="check-list">
-            <li>Araç ve takım kıyafetlerinde belirlenmiş, dikkat çekici alanlarda logo</li>
+            <li>Araç ve kıyafetlerde belirlenmiş, dikkat çekici alanlarda logo</li>
             <li>Sosyal medyada periyodik, markaya özel tanıtım gönderileri</li>
-            <li>Etkinlik afişlerinde ve resmi sunum dosyalarında görünürlük</li>
+            <li>Etkinlik afişleri ve resmi sunumlarda görünürlük</li>
           </ul>
         </article>
-        <article class="package package-gumus">
-          <header><span class="package-tier">Gümüş</span></header>
+        <article class="tier tier-gumus">
+          <header>
+            <span class="tier-rank">3</span>
+            <h3>Gümüş</h3>
+            <div class="tier-meter" aria-label="Görünürlük 2/4"><i></i><i></i><i class="off"></i><i class="off"></i></div>
+          </header>
           <ul class="check-list">
             <li>Araç gövdesinde tasarım bütünlüğüne uygun alanlarda logo</li>
             <li>Dönemsel teşekkür paylaşımlarında markaya özel gönderi</li>
           </ul>
         </article>
-        <article class="package package-destek">
-          <header><span class="package-tier">Destek</span></header>
+        <article class="tier tier-destek">
+          <header>
+            <span class="tier-rank">4</span>
+            <h3>Destek</h3>
+            <div class="tier-meter" aria-label="Görünürlük 1/4"><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+          </header>
           <ul class="check-list">
-            <li>Dijital platformlarımızda ve sosyal ağlarımızda özel teşekkür paylaşımı</li>
-            <li>Proje lansmanı, araç tanıtımı ve özel etkinliklere davet</li>
+            <li>Dijital platformlarda ve sosyal ağlarda özel teşekkür paylaşımı</li>
+            <li>Lansman, araç tanıtımı ve özel etkinliklere davet</li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ MEVCUT SPONSORLAR ============ -->
-  <!-- Sponsor geldikçe .sponsor-logo içine <img src="assets/img/sponsors/firma.png" alt="Firma"> koyun -->
-  <section class="section">
+  <!-- ============ İŞ BİRLİĞİ MODELLERİ ============ -->
+  <section class="section section-gray">
     <div class="container">
-      <p class="eyebrow">Destekçilerimiz</p>
-      <h2 class="section-title">Sponsor<span class="accent">larımız</span></h2>
+      <p class="eyebrow">Nasıl destek olabilirsiniz?</p>
+      <h2 class="section-title">İş birliği <span class="accent">modelleri</span></h2>
 
-      <div class="sponsor-tier">
-        <h3 class="tier-title">Platin Sponsorlar</h3>
-        <div class="sponsor-grid sponsor-grid-lg"><div class="sponsor-logo empty">Bu alan sizin için</div></div>
-      </div>
-      <div class="sponsor-tier">
-        <h3 class="tier-title">Altın Sponsorlar</h3>
-        <div class="sponsor-grid"><div class="sponsor-logo empty">Bu alan sizin için</div></div>
-      </div>
-      <div class="sponsor-tier">
-        <h3 class="tier-title">Gümüş &amp; Destek Sponsorları</h3>
-        <div class="sponsor-grid sponsor-grid-sm"><div class="sponsor-logo empty">Bu alan sizin için</div></div>
-      </div>
-
-      <div class="sponsor-cta">
-        <div>
-          <h3>Bu aracın üzerinde <span class="accent">sizin logonuz</span> olabilir.</h3>
-          <p>Size uygun paketi birlikte belirleyelim.</p>
+      <div class="model-grid">
+        <div class="model">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5"/></svg>
+          <h3>Finansal Destek</h3>
+          <p>Ar-Ge, üretim, test operasyonları ve yarış katılımlarının maddi olarak desteklenmesi.</p>
         </div>
+        <div class="model">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+          <h3>Malzeme &amp; Ürün</h3>
+          <p>Şasi materyalleri, motor parçaları ve elektronik sistemler gibi kritik bileşenlerin tedariki.</p>
+        </div>
+        <div class="model">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          <h3>Üretim &amp; Hizmet</h3>
+          <p>Yazılım, CNC işleme, ileri kaynak, FEA analizleri ve hassas ölçüm testleri gibi mühendislik hizmetleri.</p>
+        </div>
+        <div class="model">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l6 5V5L6 10H3z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <h3>Medya &amp; İletişim</h3>
+          <p>Dijital medya yönetimi, basılı materyaller ve ulusal/uluslararası tanıtım faaliyetleri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ÇAĞRI ============ -->
+  <section class="section section-navy">
+    <div class="container join-cta">
+      <div class="slot" aria-hidden="true">
+        <span>LOGONUZ</span>
+      </div>
+      <div>
+        <h2>Bu boşluk <span class="accent">sizin için</span></h2>
+        <p>Size uygun paketi birlikte belirleyelim; sponsorluk dosyamızı hemen gönderelim.</p>
         <a href="iletisim.html?konu=sponsor" class="btn btn-primary">Bize Ulaşın</a>
       </div>
     </div>

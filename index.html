@@ -13,10 +13,12 @@
 
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/sponsor-marquee.css" />
   <link rel="stylesheet" href="css/pages/home.css" />
 
   <script src="js/logo.js" defer></script>
   <script src="js/components.js" defer></script>
+  <script src="js/sponsors.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -74,6 +76,18 @@
         <a href="hakkimizda.html" class="link-arrow">Vizyon ve misyonumuz</a>
       </div>
     </div>
+  </section>
+
+  <!-- ============ SPONSORLAR (liste: js/sponsors.js) ============ -->
+  <section class="home-sponsors">
+    <div class="container hs-head">
+      <div>
+        <p class="eyebrow">Destekçilerimiz</p>
+        <h2 class="section-title"><span data-sponsor-count>5</span> marka <span class="accent">yanımızda</span></h2>
+      </div>
+      <a href="sponsorlar.html" class="link-arrow">Sponsorlarımızı tanıyın</a>
+    </div>
+    <div class="marquee marquee-light" id="sponsorMarquee" aria-label="Sponsorlarımız"></div>
   </section>
 
   <!-- ============ TASARIMLAR ============ -->

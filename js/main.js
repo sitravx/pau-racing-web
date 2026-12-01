@@ -20,7 +20,7 @@ navToggle.addEventListener("click", () => {
 // Kaydırınca beliren öğeler
 const revealTargets = document.querySelectorAll(
   ".section-title, .about-text, .intro-text, .spec-card, .dept-card, .member, .timeline li, " +
-  ".event-group, .quick-card, .sponsor-tier, .benefit, .sponsor-cta, .contact-form, .gallery .placeholder"
+  ".event-group, .quick-card, .sponsor-card, .tier, .model, .benefit-list li, .contact-form, .gallery .placeholder"
 );
 revealTargets.forEach((el) => el.classList.add("reveal"));
 const revealObserver = new IntersectionObserver(

@@ -141,6 +141,19 @@
 .quick-card p { color: var(--gray-300); font-size: 0.95rem; flex: 1; }
 .quick-card em { font-style: normal; }
 
+/* ---------- Sponsor bandı ---------- */
+.home-sponsors { padding-top: 40px; background: var(--white); }
+.hs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.hs-head .section-title { margin-bottom: 0; }
+.hs-head .link-arrow { margin-bottom: 10px; }
+
 /* ---------- Sponsor çağrısı ---------- */
 .cta-band {
   display: flex;

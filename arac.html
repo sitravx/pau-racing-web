@@ -18,6 +18,7 @@
   <script src="js/logo.js" defer></script>
   <script src="js/components.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/can-bus.js" defer></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -115,18 +116,36 @@
         </div>
       </div>
 
-      <!-- Sistem şeması -->
+      <!-- Sistem şeması: düğümler tıklanabilir, içerik js/can-bus.js'te -->
       <div class="system-map">
-        <div class="bus-label">CAN-Bus</div>
-        <div class="bus-line" aria-hidden="true"></div>
-        <div class="nodes">
-          <div class="node"><b>PMU</b><span>Güç dağıtımı</span></div>
-          <div class="node"><b>ECU</b><span>Motor kontrolü</span></div>
-          <div class="node node-accent"><b>VCU</b><span>Araç kontrolü</span></div>
-          <div class="node"><b>TLM</b><span>Telemetri</span></div>
-          <div class="node"><b>SWM</b><span>Direksiyon</span></div>
+        <div class="bus-head">
+          <span class="bus-label">CAN-Bus</span>
+          <span class="bus-hint">Detay için bir üniteye tıklayın</span>
         </div>
-        <div class="safety"><b>Güvenlik:</b> BSPD + SDC — CAN'dan bağımsız, programlanamaz devre</div>
+        <div class="bus-row" aria-hidden="true">
+          <div class="terminator terminator-left" title="120 Ω sonlandırma direnci (PMU)">
+            <span>120 Ω</span>
+            <svg viewBox="0 0 40 16"><polyline points="0,8 9,8 13,2 19,14 25,2 31,14 34,8 40,8" /></svg>
+          </div>
+          <div class="bus-line"></div>
+          <div class="terminator" title="120 Ω sonlandırma direnci (TLM)">
+            <svg viewBox="0 0 40 16"><polyline points="0,8 6,8 9,2 15,14 21,2 27,14 31,8 40,8" /></svg>
+            <span>120 Ω</span>
+          </div>
+        </div>
+        <div class="nodes" role="group" aria-label="CAN-Bus üniteleri">
+          <button type="button" class="node has-term" data-node="PMU"><b>PMU</b><span>Güç dağıtımı</span><i class="term-badge term-badge-left">120 Ω</i></button>
+          <button type="button" class="node" data-node="ECU"><b>ECU</b><span>Motor kontrolü</span></button>
+          <button type="button" class="node" data-node="VCU"><b>VCU</b><span>Araç kontrolü</span></button>
+          <button type="button" class="node" data-node="SWM"><b>SWM</b><span>Direksiyon</span></button>
+          <button type="button" class="node has-term" data-node="TLM"><b>TLM</b><span>Telemetri</span><i class="term-badge">120 Ω</i></button>
+        </div>
+
+        <div class="node-detail" id="nodeDetail" aria-live="polite"></div>
+
+        <button type="button" class="safety" data-node="SAFETY">
+          <b>Güvenlik:</b> BSPD + SDC — CAN'dan bağımsız, programlanamaz devre
+        </button>
       </div>
 
       <h3 class="subhead">Geliştirilen modüller</h3>
@@ -151,20 +170,6 @@
           <p>CAN'dan gelen kritik verileri Nextion ekrana aktarır, direksiyondaki sürücü girişlerini ve vites kulakçıklarını CAN üzerinden VCU'ya iletir.</p>
           <ul class="chips"><li>ESP32-S3</li><li>Nextion HMI</li><li>Vites kulakçığı</li></ul>
         </article>
-      </div>
-
-      <h3 class="subhead">Bugüne kadar yapılanlar</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Çalışma</th><th>Durum</th><th>Sonraki aşama</th></tr></thead>
-          <tbody>
-            <tr><td>LVS mimarisi</td><td>Genel blok diyagramı, besleme, CAN ve SDC hatları dokümante edildi.</td><td>Araç üzerinde doğrulama ve kablo detaylarının belirlenmesi.</td></tr>
-            <tr><td>VCU</td><td>Altium'da şematik tasarım yapıldı, yazılımın temeli tamamlandı.</td><td>PCB tasarımını bitirmek, yazılımı paralel ilerletmek.</td></tr>
-            <tr><td>TLM</td><td>Altium'da şematik tasarım yapıldı, teknik tanıtım hazırlandı.</td><td>PCB tasarımını bitirmek, yazılımı paralel ilerletmek.</td></tr>
-            <tr><td>BSPD</td><td>Altium'da şematik tasarım ve teknik detay belgesi hazırlandı.</td><td>Masaüstü test için potansiyometreli versiyon üretmek.</td></tr>
-            <tr><td>SWM</td><td>ESP32-S3 ve Nextion tabanlı mimari dokümante edildi.</td><td>Şematiği bitirip masaüstü test için mock veri ile çalıştırmak.</td></tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>

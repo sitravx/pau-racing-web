@@ -1,0 +1,73 @@
+/* =========================================================
+   sponsor-marquee.css — Kayan sponsor bandı
+   (index.html ve sponsorlar.html kullanır; içerik js/sponsors.js'ten gelir)
+   ========================================================= */
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 0;
+  /* Kenarlarda yumuşak kaybolma */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* Beyaz bant: logolar orijinal renkleriyle görünür */
+.marquee-light {
+  background: var(--white);
+  border-top: 1px solid var(--gray-300);
+  border-bottom: 3px solid var(--accent);
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 44px;
+  position: relative;
+}
+.marquee-item + .marquee-item::before {   /* Aradaki eğik ayraç */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 22px;
+  transform: translateY(-50%) skewX(-20deg);
+  background: var(--accent);
+  opacity: 0.6;
+}
+.marquee-item img {
+  height: var(--logo-h, 36px);
+  width: auto;
+  transition: transform 0.25s;
+}
+.marquee-item:hover img { transform: scale(1.08); }
+
+/* Logo dosyası olmayan sponsorlar için yazı */
+.sponsor-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  white-space: nowrap;
+  opacity: 0.9;
+}
+.marquee-item:hover .sponsor-wordmark { color: var(--accent); opacity: 1; }
+
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .marquee-item[aria-hidden="true"] { display: none; }
+}
