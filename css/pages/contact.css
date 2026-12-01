@@ -1,0 +1,69 @@
+/* contact.css — İletişim (iletisim.html) */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+}
+.contact-list { display: grid; gap: 18px; }
+.contact-list li { color: var(--gray-300); }
+.contact-list span {
+  display: block;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  background: var(--black-2);
+  padding: 36px;
+  border-top: 4px solid var(--accent);
+}
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--gray-300);
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid var(--black-3);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  min-width: 0;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus { outline: none; border-color: var(--accent); }
+.contact-form .btn { justify-self: start; }
+.form-note { color: #4ade80; font-size: 0.9rem; }
+
+/* Takıma katıl kutusu */
+.join-box {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--black-3);
+  border-left: 4px solid var(--accent);
+}
+.join-box h3 { font-size: 1.6rem; margin-bottom: 8px; }
+.join-box p { color: var(--gray-300); font-size: 0.95rem; }
+
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 24px; }
+}

@@ -1,0 +1,119 @@
+/* about.css — Hakkımızda (hakkimizda.html) */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+}
+.about-text p { margin-bottom: 18px; color: var(--gray-700); }
+.about-text strong { color: var(--black); }
+
+/* Vizyon & Misyon */
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.vm-card {
+  background: var(--black-2);
+  border-top: 4px solid var(--accent);
+  padding: 40px 36px;
+}
+.vm-card h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 24px; }
+
+/* Formula Student kategorileri */
+.subhead-sm {
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  margin: 48px 0 20px;
+}
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.cat-card {
+  background: var(--white);
+  padding: 28px;
+  border: 2px solid transparent;
+  position: relative;
+}
+.cat-card.is-ours { border-color: var(--accent); }
+.cat-card .tag { position: absolute; top: 16px; right: 16px; }
+.cat-code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--gray-300);
+}
+.cat-card.is-ours .cat-code { color: var(--accent-ink); }
+.cat-card h4 { font-size: 1.6rem; margin-top: 8px; }
+.cat-card p { color: var(--gray-500); font-size: 0.9rem; }
+
+/* Statik / dinamik etaplar */
+.events {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.event-group {
+  background: var(--white);
+  padding: 32px;
+  border-top: 4px solid var(--black);
+}
+.event-group.dynamic { border-top-color: var(--accent); }
+.event-group h3 { font-size: 1.8rem; margin-bottom: 18px; }
+.event-group li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+.event-group li span { color: var(--gray-500); font-size: 0.9rem; }
+
+/* Yol haritası */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 48px;
+}
+.timeline li {
+  position: relative;
+  padding: 36px 24px 0 0;
+  border-top: 3px solid rgba(255, 255, 255, 0.35);
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  transform: rotate(45deg);
+}
+.timeline li.is-now::before {
+  background: var(--black);
+  box-shadow: 0 0 0 4px var(--white);
+}
+.tl-date {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.timeline h4 { font-size: 2rem; margin: 6px 0 8px; }
+.timeline p { opacity: 0.9; font-size: 0.95rem; }
+
+@media (max-width: 960px) {
+  .about-grid, .vm-grid { grid-template-columns: 1fr; gap: 32px; }
+  .timeline { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+}
+@media (max-width: 640px) {
+  .events, .timeline, .cat-grid { grid-template-columns: 1fr; }
+  .vm-card { padding: 28px 22px; }
+}

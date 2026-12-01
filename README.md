@@ -1,28 +1,69 @@
 # PAU Racing Web Sitesi
 
-Pamukkale Üniversitesi Formula Student takımı için tek sayfalık site şablonu.
+Pamukkale Üniversitesi Formula Student takımı için çok sayfalı site.
 Saf HTML + CSS + JavaScript — kurulum ya da derleme gerekmez.
 
 ## Dosya yapısı
 
 ```
-index.html      → Tüm sayfa içeriği (bölümler yorum satırlarıyla ayrılmış)
-css/style.css   → Stiller. Renkler en üstteki :root değişkenlerinde
-js/main.js      → Menü, kaydırma animasyonları, sayaçlar, form
-assets/img/     → Fotoğraflar ve logolar buraya
-```
+index.html            → Ana sayfa
+hakkimizda.html       → Hakkımızda, Formula Student etapları, sezon takvimi
+arac.html             → Araç, teknik özellikler, galeri
+takim.html            → Departmanlar ve takım üyeleri
+sponsorlar.html       → Sponsor logoları ve sponsorluk getirileri
+iletisim.html         → İletişim formu
+
+css/
+  base.css            → Renkler (:root), fontlar, butonlar — HER SAYFADA
+  layout.css          → Logo, navbar, sayfa başlığı, footer — HER SAYFADA
+  pages/home.css      → Sadece index.html
+  pages/about.css     → Sadece hakkimizda.html
+  pages/car.css       → Sadece arac.html
+  pages/team.css      → Sadece takim.html
+  pages/sponsors.css  → Sadece sponsorlar.html
+  pages/contact.css   → Sadece iletisim.html
+
+js/
+  components.js       → Ortak header + footer (menü buradan düzenlenir)
+  main.js             → Menü, kaydırma animasyonları, sayaçlar
+  contact.js          → İletişim formu
+
+assets/img/
+  logo-badge.png      → Takım rozeti (şeffaf arka planlı, 512px)
+  favicon.png         → Tarayıcı sekmesi ikonu
+  renders/            → SolidWorks render'ları (Mekanik PDF'ten alındı)
+  team/               → Üye fotoğrafları
+  sponsors/           → Sponsor logoları```
+
+### Nereyi değiştirmeliyim?
+
+| İstediğin                     | Dosya                          |
+|------------------------------|--------------------------------|
+| Renkleri değiştirmek         | `css/base.css` → `:root`       |
+| Menüye sayfa eklemek         | `js/components.js` → `NAV`     |
+| E-posta / sosyal medya       | `js/components.js` → `CONTACT` |
+| Logo / logo yazısı           | `js/components.js` → `logo()`  |
+| Bir sayfanın görünümü        | `css/pages/<sayfa>.css`        |
+
+### Yeni sayfa eklemek
+
+1. Mevcut bir sayfayı (ör. `takim.html`) kopyala, içeriği değiştir.
+2. `css/pages/` altına yeni bir CSS dosyası aç ve `<head>` içinde bağla.
+3. `js/components.js` içindeki `NAV` listesine ekle.
 
 ## VS Code'da çalıştırma
 
 1. Klasörü VS Code ile açın.
 2. **Live Server** eklentisini kurun (Ritwick Dey).
 3. `index.html` üzerinde sağ tık → **Open with Live Server**.
-   Kaydettiğiniz her değişiklik tarayıcıda otomatik yenilenir.
 
-## Sırada ne var (yapılacaklar)
+> Not: Header ve footer JavaScript ile eklendiği için dosyayı çift tıklayıp açmak yerine
+> Live Server kullanın.
 
-- [ ] Gerçek araç fotoğrafı (`.car-placeholder` yerine `<img>`)
-- [ ] Takım logosu (şu an yazı logosu)
+## Yapılacaklar
+
+- [ ] Gerçek araç fotoğrafları (`.placeholder` kutuları yerine `<img>`)
+- [ ] Logonun orijinal vektör dosyası (varsa `components.js` içindeki SVG ile değiştirilir)
 - [ ] Araç teknik verileri, takım üyeleri, sponsor logoları
 - [ ] İletişim formunu bir servise bağlama (ör. Formspree) — şu an sadece demo
 - [ ] Sosyal medya bağlantıları

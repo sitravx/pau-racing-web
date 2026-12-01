@@ -1,0 +1,201 @@
+/* car.css — Araç (arac.html) */
+
+/* Sayfa içi kısayollar */
+.sub-nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.sub-nav a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border: 1px solid var(--black-3);
+  transition: border-color 0.2s, background 0.2s;
+}
+.sub-nav a:hover { border-color: var(--accent); background: var(--accent); color: var(--black); }
+
+/* Özet kartları */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--black-3);
+  border: 2px solid var(--black-3);
+  margin-top: 32px;
+}
+.spec-card {
+  background: var(--black-2);
+  color: var(--white);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background 0.25s;
+}
+.spec-card:hover { background: #0f1b2e; }
+.spec-label {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+}
+.spec-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* Birim başlığı + PDF butonu */
+.unit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+.unit-head .section-lead { margin-bottom: 0; max-width: 640px; }
+.unit-head .btn { flex-shrink: 0; }
+
+/* Render galerisi */
+.render-gallery {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 16px;
+}
+.render-gallery figure { position: relative; overflow: hidden; background: #b9c2cf; }
+.render-gallery figure.big { grid-row: span 3; }
+.render-gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform 0.4s; }
+.render-gallery figure.big img { aspect-ratio: auto; }
+.render-gallery figure:hover img { transform: scale(1.04); }
+.render-gallery figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-left: 4px solid var(--accent);
+}
+
+.check-list.two-col { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+
+/* Elektronik sistem şeması */
+.system-map {
+  border: 1px solid var(--black-3);
+  padding: 32px;
+  position: relative;
+}
+.bus-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.bus-line {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 24px, transparent 24px 32px);
+  margin: 10px 0 0;
+}
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.node {
+  position: relative;
+  margin-top: 28px;
+  background: var(--black-2);
+  border: 1px solid var(--black-3);
+  padding: 18px 16px;
+  text-align: center;
+}
+.node::before {               /* Bus'a bağlantı çizgisi */
+  content: "";
+  position: absolute;
+  top: -29px;
+  left: 50%;
+  width: 2px;
+  height: 28px;
+  background: var(--accent);
+}
+.node b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.node span { color: var(--gray-300); font-size: 0.85rem; }
+.node-accent { border-color: var(--accent); }
+.safety {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border: 1px dashed var(--accent);
+  color: var(--gray-300);
+  font-size: 0.95rem;
+}
+.safety b { color: var(--white); }
+
+/* Modül kartları */
+.module-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.module {
+  background: var(--black-2);
+  padding: 28px;
+  border-left: 4px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.module header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.module-code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.module-name { color: var(--gray-300); font-size: 0.9rem; }
+.module p { color: var(--gray-300); font-size: 0.95rem; flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border: 1px solid var(--black-3);
+  color: var(--gray-300);
+}
+
+@media (max-width: 960px) {
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .unit-head { flex-direction: column; align-items: flex-start; }
+  .render-gallery { grid-template-columns: repeat(3, 1fr); }
+  .render-gallery figure.big { grid-column: span 3; grid-row: auto; }
+  .nodes { grid-template-columns: repeat(3, 1fr); }
+  .node { margin-top: 16px; }
+  .node::before { display: none; }
+  .module-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .spec-grid, .render-gallery, .check-list.two-col { grid-template-columns: 1fr; }
+  .render-gallery figure.big { grid-column: auto; }
+  .nodes { grid-template-columns: repeat(2, 1fr); }
+  .system-map { padding: 20px; }
+}

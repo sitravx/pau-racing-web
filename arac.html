@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Araç | PAU Racing FSAE</title>
+  <meta name="description" content="PAU Racing FSAE yarış aracının mekanik ve elektronik sistemleri, geliştirilen modüller ve güncel durum." />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,900;1,900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages/car.css" />
+
+  <script src="js/logo.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="stripes" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow">Aracımız</p>
+      <h1>CV <span class="accent">yarış aracı</span></h1>
+      <p>Formula Student Türkiye 2027 için tasarladığımız içten yanmalı yarış aracı. Proje tasarım aşamasında; bu sayfa ilerledikçe güncellenecek.</p>
+      <nav class="sub-nav">
+        <a href="#ozet">Özet</a>
+        <a href="#mekanik">Mekanik</a>
+        <a href="#elektronik">Elektrik &amp; Yazılım</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ ÖZET ============ -->
+  <section class="section" id="ozet">
+    <div class="container">
+      <p class="eyebrow">Bir Bakışta</p>
+      <h2 class="section-title">Araç <span class="accent">mimarisi</span></h2>
+
+      <div class="spec-grid">
+        <div class="spec-card"><span class="spec-label">Kategori</span><span class="spec-value">CV · İçten Yanmalı</span></div>
+        <div class="spec-card"><span class="spec-label">Motor</span><span class="spec-value">MT-07</span></div>
+        <div class="spec-card"><span class="spec-label">Şasi</span><span class="spec-value">Çelik boru şasi</span></div>
+        <div class="spec-card"><span class="spec-label">Vites</span><span class="spec-value">Quickshifter · Direksiyondan kulakçık</span></div>
+        <div class="spec-card"><span class="spec-label">Araç içi haberleşme</span><span class="spec-value">CAN-Bus</span></div>
+        <div class="spec-card"><span class="spec-label">Telemetri</span><span class="spec-value">LoRa · microSD kayıt</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEKANİK ============ -->
+  <section class="section section-gray" id="mekanik">
+    <div class="container">
+      <div class="unit-head">
+        <div>
+          <p class="eyebrow">Mekanik Birimi</p>
+          <h2 class="section-title">Şasi, aero ve <span class="accent">araç dinamiği</span></h2>
+          <p class="section-lead">
+            Şasi ve süspansiyon tasarımından direksiyon ve fren sistemlerine, güç aktarım organlarından
+            aerodinamik bileşenlere kadar aracın mekanik altyapısını SolidWorks'te tasarlıyor, Ansys ile
+            dayanımını doğruluyoruz.
+          </p>
+        </div>
+      </div>
+
+      <div class="render-gallery">
+        <figure class="big"><img src="assets/img/renders/sasi.png" alt="Çelik boru şasi" /><figcaption>Şasi</figcaption></figure>
+        <figure><img src="assets/img/renders/on-kanat.jpg" alt="Ön kanat" /><figcaption>Ön Kanat</figcaption></figure>
+        <figure><img src="assets/img/renders/direksiyon.jpg" alt="Direksiyon" /><figcaption>Direksiyon</figcaption></figure>
+        <figure><img src="assets/img/renders/tasiyici.jpg" alt="Taşıyıcı ve fren diski" /><figcaption>Taşıyıcı</figcaption></figure>
+      </div>
+
+      <h3 class="subhead">Çalışma alanlarımız</h3>
+      <ul class="check-list two-col">
+        <li>Şasi tasarımı, yapısal analizler ve üretim süreçleri</li>
+        <li>Süspansiyon geometrisi, araç dinamiği ve yol tutuş optimizasyonu</li>
+        <li>Direksiyon ve fren sistemlerinin tasarımı ve mekanik entegrasyonu</li>
+        <li>Güç aktarım organları, motor bağlantıları ve aktarma sistemi tasarımı</li>
+        <li>Aerodinamik bileşenler, gövde tasarımı ve soğutma sistemlerinin yerleşimi</li>
+        <li>Dayanım analizleri, malzeme seçimi ve montaj süreçleri</li>
+      </ul>
+
+      <h3 class="subhead">Bugüne kadar yapılanlar</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Çalışma</th><th>Durum</th><th>Sonraki aşama</th></tr></thead>
+          <tbody>
+            <tr><td>Şasi tasarımı ve analizi</td><td>Kurallara uygun, gerekli dayanımları karşılayan çelik boru şasinin çizimi ve analizi yapıldı.</td><td>Şasiye yerleşecek komponentlere göre bağlantı noktaları ve ek profillerin tasarımı.</td></tr>
+            <tr><td>Süspansiyon geometrisi</td><td>Gerekli denklemler ve hesaplamalar taslak olarak yapıldı, belirlenen özelliklere ulaşıldı.</td><td>Araçtaki değişiklikler ve kütle dağılımına göre hesapların yenilenmesi.</td></tr>
+            <tr><td>Yönlendirme sistemleri</td><td>Direksiyon tasarımı tamamlandı, direksiyon kutusu taslaklandı.</td><td>Direksiyon kutusunun tamamlanması ve bağlantı parçalarının entegrasyonu.</td></tr>
+            <tr><td>Fren sistemleri</td><td>Lastik ve jant seçimine uygun taşıyıcı tasarlandı; pedal ve hidrolik hesapları yapıldı.</td><td>Taşıyıcıyı son formuna getirmek ve komponent seçimi.</td></tr>
+            <tr><td>Güç üretim ve tahrik</td><td>Sensör konumları, vites servo/piston ile emme ve yakıt sistemi komponent araştırması.</td><td>Vites sistemi hesapları ve ürün seçimi; emme ve yakıt sistemi tasarımı.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ELEKTRİK & YAZILIM ============ -->
+  <section class="section section-dark" id="elektronik">
+    <div class="container">
+      <div class="unit-head">
+        <div>
+          <p class="eyebrow">Elektrik &amp; Yazılım Birimi</p>
+          <h2 class="section-title">Aracın <span class="accent">sinir sistemi</span></h2>
+          <p class="section-lead">
+            Düşük gerilim besleme mimarisinden araç içi haberleşmeye, özel kontrol ünitelerinin
+            tasarımından yazılıma, güvenlik takibi ve telemetriye kadar aracın elektronik altyapısını kuruyoruz.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sistem şeması -->
+      <div class="system-map">
+        <div class="bus-label">CAN-Bus</div>
+        <div class="bus-line" aria-hidden="true"></div>
+        <div class="nodes">
+          <div class="node"><b>PMU</b><span>Güç dağıtımı</span></div>
+          <div class="node"><b>ECU</b><span>Motor kontrolü</span></div>
+          <div class="node node-accent"><b>VCU</b><span>Araç kontrolü</span></div>
+          <div class="node"><b>TLM</b><span>Telemetri</span></div>
+          <div class="node"><b>SWM</b><span>Direksiyon</span></div>
+        </div>
+        <div class="safety"><b>Güvenlik:</b> BSPD + SDC — CAN'dan bağımsız, programlanamaz devre</div>
+      </div>
+
+      <h3 class="subhead">Geliştirilen modüller</h3>
+      <div class="module-grid">
+        <article class="module">
+          <header><span class="module-code">VCU</span><span class="module-name">Vehicle Control Unit</span></header>
+          <p>ESP32-S3 tabanlı. Quickshifter için upshift, downshift ve debriyaj solenoid valflerini sürer; marş rölesini kontrol eder ve Shutdown Circuit durumunu izler.</p>
+          <ul class="chips"><li>ESP32-S3</li><li>SN65HVD230 CAN</li><li>MOSFET sürücü</li><li>4 katman PCB</li></ul>
+        </article>
+        <article class="module">
+          <header><span class="module-code">TLM</span><span class="module-name">Telemetry Module</span></header>
+          <p>CAN hattını pasif olarak dinler; verileri microSD karta kaydeder ve LoRa ile pit bilgisayarına aktarır. USB üzerinden hata ayıklama ve yazılım yükleme destekler.</p>
+          <ul class="chips"><li>ESP32-S3</li><li>LoRa</li><li>microSD</li><li>4 katman PCB</li></ul>
+        </article>
+        <article class="module">
+          <header><span class="module-code">BSPD</span><span class="module-name">Brake System Plausibility Device</span></header>
+          <p>Fren ve gaz isteğinin aynı anda mantıksız duruma gelmesini algılayıp SDC'yi açan bağımsız güvenlik devresi. Kural gereği programlanamaz ve diğer kontrol ünitelerinden bağımsızdır.</p>
+          <ul class="chips"><li>Analog devre</li><li>SDC</li><li>Kural uyumu</li></ul>
+        </article>
+        <article class="module">
+          <header><span class="module-code">SWM</span><span class="module-name">Steering Wheel Module</span></header>
+          <p>CAN'dan gelen kritik verileri Nextion ekrana aktarır, direksiyondaki sürücü girişlerini ve vites kulakçıklarını CAN üzerinden VCU'ya iletir.</p>
+          <ul class="chips"><li>ESP32-S3</li><li>Nextion HMI</li><li>Vites kulakçığı</li></ul>
+        </article>
+      </div>
+
+      <h3 class="subhead">Bugüne kadar yapılanlar</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Çalışma</th><th>Durum</th><th>Sonraki aşama</th></tr></thead>
+          <tbody>
+            <tr><td>LVS mimarisi</td><td>Genel blok diyagramı, besleme, CAN ve SDC hatları dokümante edildi.</td><td>Araç üzerinde doğrulama ve kablo detaylarının belirlenmesi.</td></tr>
+            <tr><td>VCU</td><td>Altium'da şematik tasarım yapıldı, yazılımın temeli tamamlandı.</td><td>PCB tasarımını bitirmek, yazılımı paralel ilerletmek.</td></tr>
+            <tr><td>TLM</td><td>Altium'da şematik tasarım yapıldı, teknik tanıtım hazırlandı.</td><td>PCB tasarımını bitirmek, yazılımı paralel ilerletmek.</td></tr>
+            <tr><td>BSPD</td><td>Altium'da şematik tasarım ve teknik detay belgesi hazırlandı.</td><td>Masaüstü test için potansiyometreli versiyon üretmek.</td></tr>
+            <tr><td>SWM</td><td>ESP32-S3 ve Nextion tabanlı mimari dokümante edildi.</td><td>Şematiği bitirip masaüstü test için mock veri ile çalıştırmak.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+</body>
+</html>

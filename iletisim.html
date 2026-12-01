@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim | PAU Racing</title>
+  <meta name="description" content="PAU Racing ile iletişime geçin: takıma katılım ve sponsorluk." />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,900;1,900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages/contact.css" />
+
+  <script src="js/logo.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="stripes" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow">İletişim</p>
+      <h1>Bize <span class="accent">ulaşın</span></h1>
+      <p>Takıma katılmak, sponsor olmak ya da sadece merhaba demek için yazın.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container contact-grid">
+      <div>
+        <ul class="contact-list">
+          <li><span>E-posta</span> info@pauracing.com</li>
+          <li><span>Adres</span> Pamukkale Üniversitesi Mühendislik Fakültesi, Denizli</li>
+          <li><span>Instagram</span> @pauracing</li>
+        </ul>
+
+        <div class="join-box">
+          <h3>Takıma <span class="accent">katıl</span></h3>
+          <p>Her dönem başında yeni üye alımı yapıyoruz. Hangi bölümden olursan ol, formu doldur; alım dönemi açıldığında sana haber verelim.</p>
+        </div>
+      </div>
+
+      <!-- DEMO form: js/contact.js içinde gerçek bir servise bağlanmalı -->
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label>Ad Soyad<input type="text" name="name" required /></label>
+          <label>E-posta<input type="email" name="email" required /></label>
+        </div>
+        <label>Konu
+          <select name="topic">
+            <option>Takıma katılmak istiyorum</option>
+            <option>Sponsorluk</option>
+            <option>Diğer</option>
+          </select>
+        </label>
+        <label>Mesaj<textarea name="message" rows="5" required></textarea></label>
+        <button type="submit" class="btn btn-primary">Gönder</button>
+        <p class="form-note" id="formNote" hidden>Teşekkürler! Mesajınız alındı (demo).</p>
+      </form>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+</body>
+</html>
