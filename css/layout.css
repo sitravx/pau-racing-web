@@ -90,10 +90,13 @@
 /* ---------- Eğik şeritler: lacivert + camgöbeği + gümüş (logodaki gibi) ---------- */
 .stripes {
   position: absolute;
-  top: 0;
+  top: var(--nav-h);          /* Menünün altından başlasın, butonların üstünden geçmesin */
+  bottom: 0;
   right: -10%;
   width: 55%;
-  height: 100%;
+  /* Üstte ve altta yumuşakça kaybolsun (sayfayı yarık gibi kesmesin) */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
   background:
     linear-gradient(105deg,
       transparent 0 24%,

@@ -78,28 +78,147 @@
   border-left: 3px solid var(--black);
 }
 
-/* Üyeler */
-.member-grid {
+/* =========================================================
+   Ekip hiyerarşisi
+   Her birim: sorumlu(lar) → bağlantı çizgisi → üyeler.
+   Tüm kartlar aynı genişlikte: --cols sütunlu ızgaranın bir sütunu.
+   ========================================================= */
+.hier {
+  --g: 16px;        /* kartlar arası boşluk */
+  --cols: 4;        /* birim içindeki sütun sayısı */
+  --line: 24px;     /* bağlantı çizgisi yüksekliği */
+  --cw: calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols)); /* kart genişliği */
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-top: 16px;
 }
-.avatar {
-  aspect-ratio: 1;
-  background: var(--black);
-  color: var(--black-3);
-  display: grid;
-  place-items: center;
+.branch { min-width: 0; }
+
+.branch-label {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 4rem;
-  margin-bottom: 14px;
-  border-bottom: 4px solid var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 10px;
+  margin-bottom: 24px;
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 3px solid var(--accent);
+}
+.branch-label span { color: var(--accent); margin-right: 6px; }
+
+/* Sorumlular: ortalanmış, üyelerle aynı genişlikte kartlar */
+.leads {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--g);
+  padding-bottom: var(--line);
+}
+.leads .member { width: var(--cw); }
+/* Her sorumludan aşağı kısa çizgi */
+.leads .member::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: calc(var(--line) / 2);
+  background: var(--gray-300);
+}
+/* İki sorumlu: ikisini birleştiren yatay çizgi */
+.leads-2::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - (var(--cw) + var(--g)) / 2);
+  right: calc(50% - (var(--cw) + var(--g)) / 2);
+  bottom: calc(var(--line) / 2);
+  height: 2px;
+  background: var(--gray-300);
+}
+/* Ortadan üyelere inen çizgi */
+.leads::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: 0;
+  width: 2px;
+  height: calc(var(--line) / 2);
+  background: var(--gray-300);
+}
+
+/* Üyeler */
+.members {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 28px var(--g);
+  padding-top: var(--line);
+}
+/* İlk satırın üstündeki yatay dağıtım çizgisi */
+.members::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--cw) / 2);
+  right: calc(var(--cw) / 2);
+  height: 2px;
+  background: var(--gray-300);
+}
+.members .member::before {     /* İlk satırdaki kartlara inen çizgi */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--line));
+  width: 2px;
+  height: var(--line);
+  background: var(--gray-300);
+}
+.members .member:nth-child(n + 5)::before { display: none; }
+
+/* Kart */
+.member { position: relative; }
+.avatar {
+  position: relative;
+  aspect-ratio: 4 / 5;          /* Tüm fotoğraflar aynı oranda */
+  background: var(--black);
+  margin-bottom: 12px;
+  border-bottom: 4px solid var(--black-3);
   overflow: hidden;
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.member h4 { font-size: 1.3rem; }
-.member p { color: var(--gray-500); font-size: 0.9rem; }
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.member:hover .avatar img { transform: scale(1.05); }
+.member h4 { font-size: 1.15rem; line-height: 1.1; }
+.member p { color: var(--gray-500); font-size: 0.82rem; line-height: 1.35; margin-top: 4px; }
+
+/* Sorumlular vurgulu */
+.lead .avatar { border-bottom-color: var(--accent); box-shadow: 0 14px 28px rgba(16, 33, 61, 0.18); }
+/* Sabit yükseklik: iki birimde de üyeler aynı hizadan başlasın */
+.lead h4 { font-size: 1.3rem; min-height: 2.2em; }
+.lead p { color: var(--accent-ink); font-weight: 600; min-height: calc(3 * 1.35em); }
+.captain .avatar { outline: 3px solid var(--accent); outline-offset: 3px; }
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  background: var(--accent);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  padding: 3px 12px 3px 10px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
 
 /* Katıl bandı */
 .join-band {
@@ -114,6 +233,12 @@
 @media (max-width: 960px) {
   .org-units { grid-template-columns: 1fr; margin-top: 32px; }
   .org-units::before, .unit::before, .org-root::after { display: none; }
-  .member-grid { grid-template-columns: repeat(2, 1fr); }
+  .hier { grid-template-columns: 1fr; gap: 56px; }
   .join-band { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .hier { --cols: 2; }
+  /* 2 sütunda ilk satır = ilk 2 kart */
+  .members .member:nth-child(n + 3)::before { display: none; }
 }

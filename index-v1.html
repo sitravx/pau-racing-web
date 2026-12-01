@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAU Racing FSAE | Pamukkale Üniversitesi Formula Student Takımı</title>
+  <meta name="description" content="PAU Racing FSAE - Formula Student Türkiye 2027'de CV kategorisinde yarışmayı hedefleyen Pamukkale Üniversitesi mühendislik takımı." />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,900;1,900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/sponsor-marquee.css" />
+  <link rel="stylesheet" href="css/pages/home-v1.css" />
+
+  <script src="js/logo.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/sponsors.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <!-- Arka plan: teknik çizim ızgarası (CAD hissi) -->
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Formula Student Türkiye 2027 · CV</p>
+        <h1>Tasarla.<br />Üret.<br /><span class="accent">Yarış.</span></h1>
+        <p class="hero-sub">
+          PAU Racing FSAE; Pamukkale Üniversitesi öğrencilerinin kurduğu, Formula Student Türkiye
+          2027'de Kocaeli Körfez Pisti'nde İçten Yanmalı (CV) kategorisinde yarışmayı hedefleyen
+          bir mühendislik takımıdır.
+        </p>
+        <div class="hero-cta">
+          <a href="arac.html" class="btn btn-primary">Projeyi İncele</a>
+          <a href="sponsorlar.html" class="btn btn-outline">Sponsor Ol</a>
+        </div>
+      </div>
+
+      <!-- Eğik çerçeveli şasi görseli; şeritler sadece görselin arkasında -->
+      <figure class="hero-visual">
+        <span class="hv-bar hv-bar-1" aria-hidden="true"></span>
+        <span class="hv-bar hv-bar-2" aria-hidden="true"></span>
+        <div class="hv-frame">
+          <img src="assets/img/renders/sasi.png" alt="PAU Racing çelik boru şasi tasarımı (SolidWorks render)" />
+        </div>
+        <div class="hv-badge"><b>CV</b><span>İçten<br />Yanmalı</span></div>
+        <figcaption><span class="tag">Tasarım</span> Çelik boru şasi — SolidWorks</figcaption>
+      </figure>
+    </div>
+
+    <!-- İstatistik bandı -->
+    <div class="hero-stats-band">
+      <div class="container hero-stats">
+        <div class="stat"><span class="stat-num" data-count="2025">0</span><span class="stat-label">Kuruluş</span></div>
+        <div class="stat"><span class="stat-num" data-count="25">0</span><span class="stat-label">Takım Üyesi</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Birim</span></div>
+        <div class="stat"><span class="stat-num" data-count="2027">0</span><span class="stat-label">Hedef Yarış</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BİZ KİMİZ ============ -->
+  <section class="section">
+    <div class="container intro-grid">
+      <div>
+        <p class="eyebrow">Biz Kimiz</p>
+        <h2 class="section-title">Teoriden <span class="accent">piste</span></h2>
+      </div>
+      <div class="intro-text">
+        <p>
+          Şubat 2025'te kurulan takımımız, farklı mühendislik disiplinlerinden 25 öğrenciden oluşuyor.
+          Teorik bilgilerimizi gerçek dünya uygulamalarıyla birleştirerek mühendisliğimizi bir ileri
+          seviyeye taşımaya çalışıyoruz.
+        </p>
+        <p>
+          İlk hedefimiz ülkemizde düzenlenecek yarışta yerimizi almak; ardından üniversitemizi ve
+          ülkemizi uluslararası arenada temsil etmek.
+        </p>
+        <a href="hakkimizda.html" class="link-arrow">Vizyon ve misyonumuz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPONSORLAR (liste: js/sponsors.js) ============ -->
+  <section class="home-sponsors">
+    <div class="container hs-head">
+      <div>
+        <p class="eyebrow">Destekçilerimiz</p>
+        <h2 class="section-title"><span data-sponsor-count>5</span> marka <span class="accent">yanımızda</span></h2>
+      </div>
+      <a href="sponsorlar.html" class="link-arrow">Sponsorlarımızı tanıyın</a>
+    </div>
+    <div class="marquee marquee-light" id="sponsorMarquee" aria-label="Sponsorlarımız"></div>
+  </section>
+
+  <!-- ============ TASARIMLAR ============ -->
+  <section class="section section-dark">
+    <div class="container">
+      <p class="eyebrow">Tasarım Masasından</p>
+      <h2 class="section-title">Şu an <span class="accent">üzerinde çalıştıklarımız</span></h2>
+      <p class="section-lead">SolidWorks'te tasarlanan, Ansys ile dayanımı test edilen ilk mekanik modüllerimiz.</p>
+
+      <div class="render-strip">
+        <figure><img src="assets/img/renders/on-kanat.jpg" alt="Ön kanat tasarımı" /><figcaption>Ön Kanat</figcaption></figure>
+        <figure><img src="assets/img/renders/direksiyon.jpg" alt="Direksiyon tasarımı" /><figcaption>Direksiyon</figcaption></figure>
+        <figure><img src="assets/img/renders/tasiyici.jpg" alt="Taşıyıcı ve fren diski tasarımı" /><figcaption>Taşıyıcı</figcaption></figure>
+      </div>
+
+      <div class="quick-grid">
+        <a href="arac.html" class="quick-card">
+          <span>01</span>
+          <h3>Araç</h3>
+          <p>Mekanik ve elektronik sistemlerimiz, geliştirdiğimiz modüller ve projenin güncel durumu.</p>
+          <em class="link-arrow">İncele</em>
+        </a>
+        <a href="takim.html" class="quick-card">
+          <span>02</span>
+          <h3>Takım</h3>
+          <p>Mekanik, Elektrik &amp; Yazılım ve Organizasyon birimlerimiz.</p>
+          <em class="link-arrow">Tanış</em>
+        </a>
+        <a href="hakkimizda.html" class="quick-card">
+          <span>03</span>
+          <h3>Formula Student</h3>
+          <p>Dünyanın en prestijli öğrenci mühendislik yarışması ve yol haritamız.</p>
+          <em class="link-arrow">Keşfet</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPONSOR ÇAĞRISI ============ -->
+  <section class="section section-navy">
+    <div class="container cta-band">
+      <div>
+        <h2>Bu aracın üzerinde sizin logonuz olabilir.</h2>
+        <p>Platin, Altın, Gümüş ve Destek paketlerimizle geleceğin mühendislerine destek olun.</p>
+      </div>
+      <a href="sponsorlar.html" class="btn btn-dark">Sponsorluk Paketleri</a>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+</body>
+</html>

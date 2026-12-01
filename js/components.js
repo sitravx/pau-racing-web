@@ -24,7 +24,7 @@ const CONTACT = {
 // Logo — çizim js/logo.js içinde ("Hız İzi")
 function logo(extraClass = "") {
   return `
-  <a href="index.html" class="logo ${extraClass}" aria-label="PAU Formula Racing ana sayfa">
+  <a href="index.html" class="logo ${extraClass}" aria-label="PAU Racing FSAE ana sayfa">
     ${logoSVG("dark")}
   </a>`;
 }
