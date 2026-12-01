@@ -24,16 +24,23 @@ css/
   pages/contact.css   → Sadece iletisim.html
 
 js/
+  logo.js             → Sitedeki logo ("Hız İzi"; assets/logo ile aynı path'ler)
   components.js       → Ortak header + footer (menü buradan düzenlenir)
   main.js             → Menü, kaydırma animasyonları, sayaçlar
   contact.js          → İletişim formu
 
 assets/img/
-  logo-badge.png      → Takım rozeti (şeffaf arka planlı, 512px)
-  favicon.png         → Tarayıcı sekmesi ikonu
+  favicon.svg         → Tarayıcı sekmesi ikonu (dama izi)
+
+assets/logo/          → Bağımsız vektör logo dosyaları (yazılar path'e çevrilmiş, font gerekmez)
+  pau-racing-logo-koyu-zemin.svg  → Lacivert/siyah zemin için (beyaz + camgöbeği)
+  pau-racing-logo-acik-zemin.svg  → Beyaz zemin için (lacivert + camgöbeği)
+  pau-racing-logo-beyaz.svg       → Tek renk beyaz (araç gövdesi, sticker)
+  pau-racing-logo-siyah.svg       → Tek renk siyah (baskı, gravür)
   renders/            → SolidWorks render'ları (Mekanik PDF'ten alındı)
   team/               → Üye fotoğrafları
-  sponsors/           → Sponsor logoları```
+  sponsors/           → Sponsor logoları
+```
 
 ### Nereyi değiştirmeliyim?
 
@@ -42,7 +49,7 @@ assets/img/
 | Renkleri değiştirmek         | `css/base.css` → `:root`       |
 | Menüye sayfa eklemek         | `js/components.js` → `NAV`     |
 | E-posta / sosyal medya       | `js/components.js` → `CONTACT` |
-| Logo / logo yazısı           | `js/components.js` → `logo()`  |
+| Logo renkleri / çizimi       | `js/logo.js`                   |
 | Bir sayfanın görünümü        | `css/pages/<sayfa>.css`        |
 
 ### Yeni sayfa eklemek
