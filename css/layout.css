@@ -37,6 +37,11 @@
   align-items: center;
   justify-content: space-between;
 }
+/* Menü satırı tam genişlik: logo sol kenara yakın dursun */
+.navbar .nav-inner {
+  max-width: none;
+  padding: 0 clamp(16px, 2.5vw, 40px);
+}
 
 .nav-links {
   display: flex;

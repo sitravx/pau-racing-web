@@ -497,5 +497,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bp-car, .rm-step.now .rm-dot { animation: none; }
+  /* Şasinin hafif süzülmesi (10px) bilerek açık bırakıldı: her cihazda görünsün */
+  .rm-step.now .rm-dot { animation: none; }
 }
