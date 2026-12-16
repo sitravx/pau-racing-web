@@ -57,3 +57,10 @@ const counterObserver = new IntersectionObserver((entries) => {
   });
 });
 document.querySelectorAll("[data-count]").forEach((c) => counterObserver.observe(c));
+
+// Görsellerde sağ tık ve sürükle-bırak kapalı (kopyalamayı zorlaştırır, tamamen engelleyemez)
+["contextmenu", "dragstart"].forEach((type) => {
+  document.addEventListener(type, (e) => {
+    if (e.target.closest("img, svg")) e.preventDefault();
+  });
+});
