@@ -21,11 +21,13 @@ const CONTACT = {
   youtube: "#",
 };
 
-// Logo — çizim js/logo.js içinde ("Hız İzi")
+// Logo — takımın kendi logo görseli (koyu zemin için)
+const LOGO_IMG = "assets/logo/pau-racing-logo.png";
+
 function logo(extraClass = "") {
   return `
   <a href="index.html" class="logo ${extraClass}" aria-label="PAU Racing FSAE ana sayfa">
-    ${logoSVG("dark")}
+    <img class="logo-img" src="${LOGO_IMG}" width="1743" height="473" alt="PAU Racing FSAE" />
   </a>`;
 }
 
