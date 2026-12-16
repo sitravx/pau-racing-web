@@ -14,8 +14,8 @@
   overflow: visible;
 }
 /* Hover: dama izi hafifçe sola kayar (hız hissi) */
-.logo .logo-svg polygon { transition: transform 0.35s ease; }
-.logo:hover .logo-svg polygon { transform: translateX(-3px); }
+.logo .logo-trail { transition: transform 0.35s ease; }
+.logo:hover .logo-trail { transform: translateX(-3px); }
 
 .logo-lg .logo-svg { height: 64px; }
 
