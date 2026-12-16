@@ -79,106 +79,83 @@
 }
 
 /* =========================================================
-   Ekip hiyerarşisi
-   Her birim: sorumlu(lar) → bağlantı çizgisi → üyeler.
-   Tüm kartlar aynı genişlikte: --cols sütunlu ızgaranın bir sütunu.
+   Ekip: üstte yönetim ekibi, altında birim başlıkları + üye ızgarası
    ========================================================= */
-.hier {
-  --g: 16px;        /* kartlar arası boşluk */
-  --cols: 4;        /* birim içindeki sütun sayısı */
-  --line: 24px;     /* bağlantı çizgisi yüksekliği */
-  --cw: calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols)); /* kart genişliği */
+/* Tek satır: [danışman] | [kaptan + 2 birim sorumlusu]
+   --c = kart genişliği; 4 kart + 2 kart arası boşluk (32px) + çizgi (1px) + 2 grup boşluğu (64px) */
+.board {
+  --c: min(230px, calc((100% - 97px) / 4));
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  grid-template-columns: var(--c) 1px calc(3 * var(--c) + 32px);
+  column-gap: 32px;
+  justify-content: center;
   margin-top: 16px;
 }
-.branch { min-width: 0; }
+.board-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;       /* grup genişliği zaten --c'ye göre ayarlı */
+  gap: 16px;
+}
+.board-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--gray-300);
+}
+.board-divider { background: var(--gray-300); }
 
-.branch-label {
+/* Danışman kartı: lacivert çerçeve ve rozet, unvan ismin üstünde */
+.lead.advisor .avatar {
+  border-bottom-color: var(--navy);
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+.advisor .badge { background: var(--navy); color: var(--white); }
+.advisor .title {
+  color: var(--navy);
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 1.15rem;
-  text-align: center;
-  padding: 10px;
+  font-size: 0.8rem;
+}
+.advisor .title + p { color: var(--gray-500); font-weight: 500; margin-top: 0; }
+.units-title { margin-top: 88px; }
+
+.unit-group { margin-top: 40px; }
+.unit-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.5rem;
+  padding-bottom: 10px;
   margin-bottom: 24px;
-  background: var(--navy);
-  color: var(--white);
-  border-bottom: 3px solid var(--accent);
-}
-.branch-label span { color: var(--accent); margin-right: 6px; }
-
-/* Sorumlular: ortalanmış, üyelerle aynı genişlikte kartlar */
-.leads {
+  border-bottom: 3px solid var(--navy);
   position: relative;
-  display: flex;
-  justify-content: center;
-  gap: var(--g);
-  padding-bottom: var(--line);
 }
-.leads .member { width: var(--cw); }
-/* Her sorumludan aşağı kısa çizgi */
-.leads .member::after {
+.unit-heading::after {          /* Vurgu şeridi */
   content: "";
   position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 2px;
-  height: calc(var(--line) / 2);
-  background: var(--gray-300);
+  left: 0;
+  bottom: -3px;
+  width: 72px;
+  height: 3px;
+  background: var(--accent);
 }
-/* İki sorumlu: ikisini birleştiren yatay çizgi */
-.leads-2::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - (var(--cw) + var(--g)) / 2);
-  right: calc(50% - (var(--cw) + var(--g)) / 2);
-  bottom: calc(var(--line) / 2);
-  height: 2px;
-  background: var(--gray-300);
-}
-/* Ortadan üyelere inen çizgi */
-.leads::after {
-  content: "";
-  position: absolute;
-  left: calc(50% - 1px);
-  bottom: 0;
-  width: 2px;
-  height: calc(var(--line) / 2);
-  background: var(--gray-300);
-}
+.unit-heading span { color: var(--accent-ink); margin-right: 8px; }
 
-/* Üyeler */
 .members {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--cols), 1fr);
-  gap: 28px var(--g);
-  padding-top: var(--line);
+  grid-template-columns: repeat(6, 1fr);
+  gap: 28px 16px;
 }
-/* İlk satırın üstündeki yatay dağıtım çizgisi */
-.members::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: calc(var(--cw) / 2);
-  right: calc(var(--cw) / 2);
-  height: 2px;
-  background: var(--gray-300);
-}
-.members .member::before {     /* İlk satırdaki kartlara inen çizgi */
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: calc(-1 * var(--line));
-  width: 2px;
-  height: var(--line);
-  background: var(--gray-300);
-}
-.members .member:nth-child(n + 5)::before { display: none; }
-
 /* Kart */
 .member { position: relative; }
 .avatar {
@@ -201,9 +178,8 @@
 
 /* Sorumlular vurgulu */
 .lead .avatar { border-bottom-color: var(--accent); box-shadow: 0 14px 28px rgba(16, 33, 61, 0.18); }
-/* Sabit yükseklik: iki birimde de üyeler aynı hizadan başlasın */
-.lead h4 { font-size: 1.3rem; min-height: 2.2em; }
-.lead p { color: var(--accent-ink); font-weight: 600; min-height: calc(3 * 1.35em); }
+.lead h4 { font-size: 1.3rem; }
+.lead p { color: var(--accent-ink); font-weight: 600; }
 .captain .avatar { outline: 3px solid var(--accent); outline-offset: 3px; }
 .badge {
   position: absolute;
@@ -233,12 +209,15 @@
 @media (max-width: 960px) {
   .org-units { grid-template-columns: 1fr; margin-top: 32px; }
   .org-units::before, .unit::before, .org-root::after { display: none; }
-  .hier { grid-template-columns: 1fr; gap: 56px; }
+  .members { grid-template-columns: repeat(4, 1fr); }
+  .board { column-gap: 20px; --c: calc((100% - 73px) / 4); grid-template-columns: var(--c) 1px calc(3 * var(--c) + 32px); }
   .join-band { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 560px) {
-  .hier { --cols: 2; }
-  /* 2 sütunda ilk satır = ilk 2 kart */
-  .members .member:nth-child(n + 3)::before { display: none; }
+  /* Telefonda gruplar alt alta, kartlar 2 sütun */
+  .board { grid-template-columns: 1fr; row-gap: 32px; }
+  .board-divider { display: none; }
+  .board-cards { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); grid-auto-columns: auto; }
+  .members { grid-template-columns: repeat(2, 1fr); }
 }

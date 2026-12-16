@@ -83,26 +83,61 @@
     </div>
   </section>
 
-  <!-- ============ EKİP HİYERARŞİSİ ============ -->
+  <!-- ============ EKİP ============ -->
   <!-- Fotoğraf eklemek: assets/img/team/ klasörüne 4:5 oranında (ör. 800x1000) fotoğraf koyun,
-       ilgili kişinin <img src="..."> yolunu değiştirin. Tüm fotoğraflar otomatik aynı boyutta gösterilir. -->
+       ilgili kişinin <img src="..."> yolunu değiştirin. Tüm fotoğraflar otomatik aynı boyutta gösterilir.
+       Yeni üye: ilgili birimin <div class="members"> listesine bir <div class="member">…</div> satırı kopyalayın. -->
   <section class="section section-gray">
     <div class="container">
       <p class="eyebrow">Ekip</p>
-      <h2 class="section-title">Takımı <span class="accent">yönetenler</span></h2>
-      <p class="section-lead">Kaptanımız ve birim sorumlularımız; altında Mekanik ve Elektrik &amp; Yazılım birimlerimiz.</p>
+      <h2 class="section-title">Yönetim <span class="accent">ekibi</span></h2>
+      <p class="section-lead">Danışman hocamız, takım kaptanımız ve birim sorumlularımız.</p>
 
-      <div class="hier">
-        <!-- ---------- MEKANİK ---------- -->
-        <div class="branch">
-          <p class="branch-label"><span>01</span> Mekanik Birimi</p>
-          <div class="leads">
-            <div class="member lead captain">
-              <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Enis İbolar" /><span class="badge">Kaptan</span></div>
-              <h4>Enis İbolar</h4>
-              <p>Takım Kaptanı · Mekanik Birim Sorumlusu</p>
+      <!-- ---------- YÖNETİM EKİBİ ---------- -->
+      <div class="board">
+        <!-- Akademik danışman: solda, ayrı etiket ve farklı kart stiliyle -->
+        <div class="board-group">
+          <p class="board-label">Akademik Danışman</p>
+          <div class="board-cards">
+            <div class="member lead advisor">
+              <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Dr. Öğr. Üyesi Sidem Kaner" /><span class="badge">Danışman</span></div>
+              <h4>Sidem Kaner</h4>
+              <p class="title">Dr. Öğr. Üyesi</p>
+              <p>Takım Danışmanı</p>
             </div>
           </div>
+        </div>
+
+        <div class="board-divider" aria-hidden="true"></div>
+
+        <!-- Öğrenci yönetimi -->
+        <div class="board-group">
+          <p class="board-label">Takım Yönetimi</p>
+          <div class="board-cards">
+        <div class="member lead captain">
+          <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Enis İbolar" /><span class="badge">Kaptan</span></div>
+          <h4>Enis İbolar</h4>
+          <p>Takım Kaptanı · Mekanik Birim Sorumlusu</p>
+        </div>
+        <div class="member lead">
+          <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Ilgın Ceyhan" /></div>
+          <h4>Ilgın Ceyhan</h4>
+          <p>Elektrik &amp; Yazılım Birim Sorumlusu</p>
+        </div>
+        <div class="member lead">
+          <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Uğur Can Külçe" /></div>
+          <h4>Uğur Can Külçe</h4>
+          <p>Elektrik &amp; Yazılım Birim Sorumlusu</p>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title units-title">Birim <span class="accent">üyeleri</span></h2>
+
+      <!-- ---------- MEKANİK ---------- -->
+      <div class="unit-group">
+        <h3 class="unit-heading"><span>01</span> Mekanik Birimi</h3>
           <div class="members">
             <div class="member"><div class="avatar"><img src="assets/img/team/placeholder.svg" alt="" /></div><h4>Ad Soyad</h4><p>Mekanik Birimi</p></div>
             <div class="member"><div class="avatar"><img src="assets/img/team/placeholder.svg" alt="" /></div><h4>Ad Soyad</h4><p>Mekanik Birimi</p></div>
@@ -114,21 +149,9 @@
           </div>
         </div>
 
-        <!-- ---------- ELEKTRİK & YAZILIM ---------- -->
-        <div class="branch">
-          <p class="branch-label"><span>02</span> Elektrik &amp; Yazılım Birimi</p>
-          <div class="leads leads-2">
-            <div class="member lead">
-              <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Ilgın Ceyhan" /></div>
-              <h4>Ilgın Ceyhan</h4>
-              <p>Elektrik &amp; Yazılım Birim Sorumlusu</p>
-            </div>
-            <div class="member lead">
-              <div class="avatar"><img src="assets/img/team/placeholder.svg" alt="Uğur Can Külçe" /></div>
-              <h4>Uğur Can Külçe</h4>
-              <p>Elektrik &amp; Yazılım Birim Sorumlusu</p>
-            </div>
-          </div>
+      <!-- ---------- ELEKTRİK & YAZILIM ---------- -->
+      <div class="unit-group">
+        <h3 class="unit-heading"><span>02</span> Elektrik &amp; Yazılım Birimi</h3>
           <div class="members">
             <div class="member"><div class="avatar"><img src="assets/img/team/placeholder.svg" alt="" /></div><h4>Ad Soyad</h4><p>Elektrik &amp; Yazılım</p></div>
             <div class="member"><div class="avatar"><img src="assets/img/team/placeholder.svg" alt="" /></div><h4>Ad Soyad</h4><p>Elektrik &amp; Yazılım</p></div>
@@ -138,7 +161,6 @@
             <div class="member"><div class="avatar"><img src="assets/img/team/placeholder.svg" alt="" /></div><h4>Ad Soyad</h4><p>Elektrik &amp; Yazılım</p></div>
             <div class="member"><div class="avatar"><img src="assets/img/team/placeholder.svg" alt="" /></div><h4>Ad Soyad</h4><p>Elektrik &amp; Yazılım</p></div>
           </div>
-        </div>
       </div>
     </div>
   </section>
