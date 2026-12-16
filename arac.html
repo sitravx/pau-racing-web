@@ -19,6 +19,7 @@
   <script src="js/components.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/can-bus.js" defer></script>
+  <script src="js/part-viewer.js" defer></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -69,11 +70,32 @@
         </div>
       </div>
 
-      <div class="render-gallery">
-        <figure class="big"><img src="assets/img/renders/sasi.png" alt="Çelik boru şasi" /><figcaption>Şasi</figcaption></figure>
-        <figure><img src="assets/img/renders/on-kanat.jpg" alt="Ön kanat" /><figcaption>Ön Kanat</figcaption></figure>
-        <figure><img src="assets/img/renders/direksiyon.jpg" alt="Direksiyon" /><figcaption>Direksiyon</figcaption></figure>
-        <figure><img src="assets/img/renders/tasiyici.jpg" alt="Taşıyıcı ve fren diski" /><figcaption>Taşıyıcı</figcaption></figure>
+      <!-- Parça vitrini: yeni parça eklemek için bir .pv-part düğmesi ekleyin
+           (data-img = görsel, data-desc = açıklama). -->
+      <div class="part-viewer">
+        <div class="pv-stage">
+          <p class="pv-bar"><span id="pvName">Şasi</span><small lang="en">SolidWorks</small></p>
+          <img id="pvImg" src="assets/img/renders/sasi.png" alt="Şasi tasarımı" />
+          <p class="pv-desc" id="pvDesc" aria-live="polite">Kurallara uygun, gerekli dayanımları karşılayan çelik boru şasinin çizimi ve analizi yapıldı.</p>
+        </div>
+        <div class="pv-list" role="group" aria-label="Parçalar">
+          <button type="button" class="pv-part" aria-pressed="true" data-img="assets/img/renders/sasi.png"
+                  data-desc="Kurallara uygun, gerekli dayanımları karşılayan çelik boru şasinin çizimi ve analizi yapıldı.">
+            <img src="assets/img/renders/sasi.png" alt="" /><span><i>01</i><b>Şasi</b></span>
+          </button>
+          <button type="button" class="pv-part" aria-pressed="false" data-img="assets/img/renders/on-kanat.jpg"
+                  data-desc="Aerodinamik bileşenlerin ilki: aracın ön kanat tasarımı.">
+            <img src="assets/img/renders/on-kanat.jpg" alt="" /><span><i>02</i><b>Ön Kanat</b></span>
+          </button>
+          <button type="button" class="pv-part" aria-pressed="false" data-img="assets/img/renders/direksiyon.jpg"
+                  data-desc="Ekran, butonlar ve vites kulakçıkları için tasarlanan direksiyon. Tasarım tamamlandı.">
+            <img src="assets/img/renders/direksiyon.jpg" alt="" /><span><i>03</i><b>Direksiyon</b></span>
+          </button>
+          <button type="button" class="pv-part" aria-pressed="false" data-img="assets/img/renders/tasiyici.jpg"
+                  data-desc="Lastik ve jant seçimine uygun taşıyıcı ve fren diski. Sırada son formuna getirmek var.">
+            <img src="assets/img/renders/tasiyici.jpg" alt="" /><span><i>04</i><b>Taşıyıcı</b></span>
+          </button>
+        </div>
       </div>
 
       <h3 class="subhead">Çalışma alanlarımız</h3>
