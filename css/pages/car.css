@@ -87,9 +87,44 @@
   text-transform: uppercase;
 }
 .pv-bar small { font-size: 0.8rem; letter-spacing: 0.18em; color: var(--accent); }
-.pv-stage img { width: 100%; aspect-ratio: 5 / 4; max-height: 520px; object-fit: cover; }
-.pv-stage img.swap { animation: pv-in 0.4s ease; }
-@keyframes pv-in { from { opacity: 0; transform: scale(1.03); } }
+/* Showroom: tepeden spot ışığı + ışıklı yuvarlak platform */
+.pv-floor {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 45% 75% at 50% 0%, rgba(160, 225, 245, 0.22), transparent 70%),
+    linear-gradient(to bottom, #0c0c0e 0 62%, #151b28 100%);
+}
+/* Platformun üst yüzü */
+.pv-floor::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 34px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #46608c, #1a3157 55%, #10213d);
+  border: 2px solid var(--accent);
+  box-shadow:
+    0 16px 0 -1px #0a1426,
+    0 18px 0 0 var(--accent),
+    0 30px 50px rgba(6, 193, 233, 0.3);
+}
+.pv-stage .pv-floor img {
+  position: absolute;
+  left: 50%;
+  bottom: 88px;              /* parça platformun ortasına otursun */
+  width: 80%;
+  height: 340px;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 2px rgba(150, 225, 250, 0.55)) drop-shadow(0 18px 10px rgba(0, 0, 0, 0.6)); /* ince ışık kenarı: koyu parçalar da seçilsin */
+}
+.pv-stage .pv-floor img.swap { animation: pv-in 0.5s ease; }
+@keyframes pv-in { from { opacity: 0; transform: translateX(-50%) translateY(-18px); } }
 .pv-desc { padding: 16px 20px; color: var(--gray-300); font-size: 0.95rem; min-height: 4.8em; }
 
 .pv-list { display: grid; grid-auto-rows: 1fr; gap: 12px; }
@@ -105,7 +140,7 @@
   text-align: left;
   transition: border-color 0.2s, background 0.2s;
 }
-.pv-part img { width: 96px; height: 76px; object-fit: cover; flex: none; }
+.pv-part img { width: 96px; height: 76px; object-fit: contain; flex: none; }
 .pv-part span { display: flex; flex-direction: column; }
 .pv-part i { font-style: normal; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--accent); }
 .pv-part b {
@@ -122,6 +157,9 @@
   .pv-list { grid-template-columns: 1fr 1fr; }
   .pv-part { flex-direction: column; align-items: stretch; gap: 8px; }
   .pv-part img { width: 100%; height: auto; aspect-ratio: 5 / 4; }
+  .pv-floor { height: 340px; }
+  .pv-floor::before { left: 4%; right: 4%; height: 90px; }
+  .pv-stage .pv-floor img { height: 230px; bottom: 70px; width: 88%; }
 }
 
 .check-list.two-col { grid-template-columns: 1fr 1fr; column-gap: 40px; }
